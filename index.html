@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malkia Salon - Digital Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-light: #a78bfa;
+            --secondary: #f0abfc;
+            --accent: #f59e0b;
+            --light: #faf5ff;
+            --dark: #4c1d95;
+            --text: #334155;
+            --text-light: #64748b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gray: #e2e8f0;
+            --gray-dark: #cbd5e1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        main {
+            min-height: calc(100vh - 140px);
+            padding: 2rem 0;
+        }
+        
+        .dashboard {
+            display: none;
+            padding: 20px;
+        }
+        
+        .dashboard.active {
+            display: block;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-header h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: var(--primary);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+        
+        .auth-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-dark);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .btn-secondary {
+            background-color: var(--gray);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--gray-dark);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #0da271;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .user-type {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .user-type.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        th {
+            background-color: #f1f5f9;
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status.confirmed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status.cancelled {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .status.completed {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .status.available {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.unavailable {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-error {
+            background-color: #fef2f2;
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+        
+        .alert-success {
+            background-color: #f0fdf4;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 3rem 0;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+        
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .booking-steps {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .step {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .step.active {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-dark);
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-option {
+            border: 1px solid var(--gray-dark);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .service-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .service-option.selected {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .service-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .service-price {
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+        
+        .stylist-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stylist-option {
+            border: 1px solid var(--gray-dark);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .stylist-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .stylist-option.selected {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .stylist-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--gray);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stylist-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .stylist-specialty {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .time-slot {
+            padding: 10px;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-slot:hover {
+            border-color: var(--primary);
+        }
+        
+        .time-slot.selected {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .time-slot.unavailable {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        
+        .booking-summary {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--gray);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .booking-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .availability-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 6px;
+        }
+        
+        .day-slot {
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .day-slot:hover {
+            border-color: var(--primary);
+        }
+        
+        .day-slot.selected {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .day-slot.unavailable {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+        }
+        
+        .time-range-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .time-range-selector select {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-options, .stylist-options, .time-slots {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .availability-calendar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">💇‍♀️</span>
+                <h1>Malkia Salon</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-home">Home</a></li>
+                    <li><a href="#" id="nav-services">Services</a></li>
+                    <li><a href="#" id="nav-about">About</a></li>
+                    <li><a href="#" id="nav-contact">Contact</a></li>
+                    <li><a href="#" id="nav-logout" style="display: none;">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="home-dashboard" class="dashboard active">
+                <div class="dashboard-header">
+                    <h2>Welcome to Malkia Salon</h2>
+                    <p>Book your hair, nail, and makeup appointments with ease</p>
+                </div>
+                
+                <div class="auth-container">
+                    <div class="auth-box">
+                        <div class="auth-tabs">
+                            <div class="auth-tab active" data-tab="login">Login</div>
+                            <div class="auth-tab" data-tab="signup">Sign Up</div>
+                        </div>
+                        
+                        <div id="login-form" class="auth-form active">
+                            <div class="user-type-selector">
+                                <div class="user-type active" data-type="client">Client</div>
+                                <div class="user-type" data-type="stylist">Stylist</div>
+                                <div class="user-type" data-type="admin">Admin</div>
+                            </div>
+                            
+                            <form id="loginForm">
+                                <div class="form-group">
+                                    <label for="login-email">Email</label>
+                                    <input type="email" id="login-email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="login-password">Password</label>
+                                    <input type="password" id="login-password" class="form-control" required>
+                                </div>
+                                <div id="login-error" class="alert alert-error" style="display: none;">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Invalid credentials. Please try again.</span>
+                                </div>
+                                <button type="submit" class="btn btn-block">Login</button>
+                            </form>
+                        </div>
+                        
+                        <div id="signup-form" class="auth-form">
+                            <div class="user-type-selector">
+                                <div class="user-type active" data-type="client">Client</div>
+                                <div class="user-type" data-type="stylist">Stylist</div>
+                            </div>
+                            
+                            <form id="signupForm">
+                                <div class="form-group">
+                                    <label for="signup-name">Full Name</label>
+                                    <input type="text" id="signup-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signup-email">Email</label>
+                                    <input type="email" id="signup-email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signup-phone">Phone</label>
+                                    <input type="tel" id="signup-phone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signup-password">Password</label>
+                                    <input type="password" id="signup-password" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signup-confirm-password">Confirm Password</label>
+                                    <input type="password" id="signup-confirm-password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-block">Sign Up</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="client-dashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Client Dashboard</h2>
+                        <p>Manage your appointments and profile</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-success" id="book-appointment-btn">
+                            <i class="fas fa-calendar-plus"></i> Book New Appointment
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-calendar-check"></i> Upcoming Appointments</h3>
+                        <p>Your next scheduled services</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="upcoming-count">0</div>
+                                <div class="stat-label">Confirmed</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="pending-count">0</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-history"></i> Appointment History</h3>
+                        <p>Your past appointments with us</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="total-count">0</div>
+                                <div class="stat-label">Total</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="completed-count">0</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        <p>Reminders and updates</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="unread-count">0</div>
+                                <div class="stat-label">Unread</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="total-notifications">0</div>
+                                <div class="stat-label">Total</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-list"></i> My Appointments</h3>
+                    <table id="client-appointments">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Service</th>
+                                <th>Stylist</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="client-appointments-body">
+                            <!-- Appointments will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="stylist-dashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Stylist Dashboard</h2>
+                        <p>Manage your appointments and availability</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-success" id="add-availability-btn">
+                            <i class="fas fa-plus"></i> Add Availability
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-calendar-day"></i> Today's Appointments</h3>
+                        <p>Your schedule for today</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="today-scheduled">0</div>
+                                <div class="stat-label">Scheduled</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="today-completed">0</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-chart-line"></i> This Week</h3>
+                        <p>Your weekly performance</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="week-appointments">0</div>
+                                <div class="stat-label">Appointments</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="week-earnings">$0</div>
+                                <div class="stat-label">Earnings</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-star"></i> Client Ratings</h3>
+                        <p>Your service feedback</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="rating-average">0.0</div>
+                                <div class="stat-label">Average</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="rating-count">0</div>
+                                <div class="stat-label">Reviews</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-clock"></i> Upcoming Appointments</h3>
+                    <table id="stylist-appointments">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Client</th>
+                                <th>Service</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stylist-appointments-body">
+                            <!-- Appointments will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> My Availability</h3>
+                    <table id="stylist-availability">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stylist-availability-body">
+                            <!-- Availability will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="admin-dashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Admin Dashboard</h2>
+                        <p>Manage salon operations and staff</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-success" id="add-staff-btn">
+                            <i class="fas fa-plus"></i> Add Staff
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-chart-bar"></i> Salon Overview</h3>
+                        <p>Today's performance metrics</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="today-appointments">0</div>
+                                <div class="stat-label">Appointments</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="today-revenue">$0</div>
+                                <div class="stat-label">Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-users"></i> Staff Management</h3>
+                        <p>Manage stylists and employees</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="stylist-count">0</div>
+                                <div class="stat-label">Stylists</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="assistant-count">0</div>
+                                <div class="stat-label">Assistants</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-cog"></i> System Status</h3>
+                        <p>Booking system health</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value" id="system-uptime">100%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="reminders-sent">0</div>
+                                <div class="stat-label">Reminders Sent</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-list-alt"></i> Recent Bookings</h3>
+                    <table id="admin-bookings">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Client</th>
+                                <th>Service</th>
+                                <th>Stylist</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-bookings-body">
+                            <!-- Bookings will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-user-friends"></i> Staff Members</h3>
+                    <table id="staff-members">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-members-body">
+                            <!-- Staff members will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book an Appointment</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="booking-steps">
+                <div class="step active" data-step="1">Service</div>
+                <div class="step" data-step="2">Stylist</div>
+                <div class="step" data-step="3">Date & Time</div>
+                <div class="step" data-step="4">Confirm</div>
+            </div>
+            
+            <!-- Step 1: Service Selection -->
+            <div class="step-content active" data-step="1">
+                <h4>Select a Service</h4>
+                <p>Choose from our range of hair, nail, and makeup services</p>
+                
+                <div class="service-options">
+                    <div class="service-option" data-service="haircut" data-price="25">
+                        <div class="service-name">Haircut</div>
+                        <div class="service-price">$25</div>
+                    </div>
+                    <div class="service-option" data-service="hair-coloring" data-price="75">
+                        <div class="service-name">Hair Coloring</div>
+                        <div class="service-price">$75</div>
+                    </div>
+                    <div class="service-option" data-service="hair-styling" data-price="40">
+                        <div class="service-name">Hair Styling</div>
+                        <div class="service-price">$40</div>
+                    </div>
+                    <div class="service-option" data-service="manicure" data-price="20">
+                        <div class="service-name">Manicure</div>
+                        <div class="service-price">$20</div>
+                    </div>
+                    <div class="service-option" data-service="pedicure" data-price="25">
+                        <div class="service-name">Pedicure</div>
+                        <div class="service-price">$25</div>
+                    </div>
+                    <div class="service-option" data-service="makeup" data-price="50">
+                        <div class="service-name">Makeup Application</div>
+                        <div class="service-price">$50</div>
+                    </div>
+                </div>
+                
+                <div class="booking-actions">
+                    <button class="btn btn-secondary" id="cancel-booking">Cancel</button>
+                    <button class="btn" id="next-to-stylist">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Stylist Selection -->
+            <div class="step-content" data-step="2">
+                <h4>Select a Stylist</h4>
+                <p>Choose your preferred stylist for this service</p>
+                
+                <div class="stylist-options" id="available-stylists">
+                    <!-- Stylists will be populated here based on availability -->
+                </div>
+                
+                <div class="booking-actions">
+                    <button class="btn btn-secondary" id="back-to-service">Back</button>
+                    <button class="btn" id="next-to-datetime">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Date & Time Selection -->
+            <div class="step-content" data-step="3">
+                <h4>Select Date & Time</h4>
+                <p>Choose a convenient date and time for your appointment</p>
+                
+                <div class="form-group">
+                    <label for="appointment-date">Select Date</label>
+                    <input type="date" id="appointment-date" class="form-control" min="">
+                </div>
+                
+                <div class="form-group">
+                    <label>Available Time Slots</label>
+                    <div class="time-slots" id="time-slots-container">
+                        <!-- Time slots will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="booking-actions">
+                    <button class="btn btn-secondary" id="back-to-stylist">Back</button>
+                    <button class="btn" id="next-to-confirm">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Confirmation -->
+            <div class="step-content" data-step="4">
+                <h4>Confirm Your Appointment</h4>
+                <p>Please review your appointment details before confirming</p>
+                
+                <div class="booking-summary">
+                    <div class="summary-item">
+                        <span>Service:</span>
+                        <span id="summary-service">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Stylist:</span>
+                        <span id="summary-stylist">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date:</span>
+                        <span id="summary-date">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Time:</span>
+                        <span id="summary-time">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Duration:</span>
+                        <span id="summary-duration">-</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span id="summary-total">$0</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-notes">Special Notes (Optional)</label>
+                    <textarea id="special-notes" class="form-control" rows="3" placeholder="Any special requests or notes for your stylist..."></textarea>
+                </div>
+                
+                <div class="booking-actions">
+                    <button class="btn btn-secondary" id="back-to-datetime">Back</button>
+                    <button class="btn" id="confirm-booking">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Availability Modal -->
+    <div class="modal" id="availability-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Availability</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="availability-day">Day of Week</label>
+                <select id="availability-day" class="form-control">
+                    <option value="monday">Monday</option>
+                    <option value="tuesday">Tuesday</option>
+                    <option value="wednesday">Wednesday</option>
+                    <option value="thursday">Thursday</option>
+                    <option value="friday">Friday</option>
+                    <option value="saturday">Saturday</option>
+                    <option value="sunday">Sunday</option>
+                </select>
+            </div>
+            
+            <div class="time-range-selector">
+                <div class="form-group">
+                    <label for="availability-start">Start Time</label>
+                    <select id="availability-start" class="form-control">
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="availability-end">End Time</label>
+                    <select id="availability-end" class="form-control">
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="availability-status">Status</label>
+                <select id="availability-status" class="form-control">
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                </select>
+            </div>
+            
+            <div class="booking-actions">
+                <button class="btn btn-secondary" id="cancel-availability">Cancel</button>
+                <button class="btn btn-success" id="save-availability">Save Availability</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal" id="staff-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Staff Member</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <form id="staff-form">
+                <div class="form-group">
+                    <label for="staff-name">Full Name</label>
+                    <input type="text" id="staff-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staff-email">Email</label>
+                    <input type="email" id="staff-email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staff-phone">Phone</label>
+                    <input type="tel" id="staff-phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staff-role">Role</label>
+                    <select id="staff-role" class="form-control" required>
+                        <option value="stylist">Stylist</option>
+                        <option value="assistant">Assistant</option>
+                        <option value="receptionist">Receptionist</option>
+                        <option value="manager">Manager</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staff-specialty">Specialty (for Stylists)</label>
+                    <select id="staff-specialty" class="form-control">
+                        <option value="hair">Hair Specialist</option>
+                        <option value="nails">Nail Artist</option>
+                        <option value="makeup">Makeup Artist</option>
+                        <option value="all">All Services</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staff-password">Password</label>
+                    <input type="password" id="staff-password" class="form-control" required>
+                </div>
+                
+                <div class="booking-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-staff">Cancel</button>
+                    <button type="submit" class="btn btn-success">Add Staff Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Malkia Salon. All rights reserved.</p>
+            <p>Bungoma, Kenya | Phone: +254 712 345 678 | Email: info@malkiasalon.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Storage
+        let users = JSON.parse(localStorage.getItem('malkiaUsers')) || {
+            'client@malkia.com': { 
+                email: 'client@malkia.com', 
+                password: 'client123', 
+                name: 'Demo Client', 
+                type: 'client', 
+                phone: '+254700000001' 
+            },
+            'stylist@malkia.com': { 
+                email: 'stylist@malkia.com', 
+                password: 'stylist123', 
+                name: 'Jane Doe', 
+                type: 'stylist', 
+                phone: '+254700000002',
+                specialty: 'hair'
+            },
+            'admin@malkia.com': { 
+                email: 'admin@malkia.com', 
+                password: 'admin123', 
+                name: 'Demo Admin', 
+                type: 'admin', 
+                phone: '+254700000003' 
+            }
+        };
+
+        let appointments = JSON.parse(localStorage.getItem('malkiaAppointments')) || [];
+        let availability = JSON.parse(localStorage.getItem('malkiaAvailability')) || [];
+        let currentUser = null;
+
+        // DOM Elements
+        const homeDashboard = document.getElementById('home-dashboard');
+        const clientDashboard = document.getElementById('client-dashboard');
+        const stylistDashboard = document.getElementById('stylist-dashboard');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const navLogout = document.getElementById('nav-logout');
+        
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const loginFormElement = document.getElementById('loginForm');
+        const signupFormElement = document.getElementById('signupForm');
+        const userTypes = document.querySelectorAll('.user-type');
+        const loginError = document.getElementById('login-error');
+        
+        // Modal Elements
+        const bookingModal = document.getElementById('booking-modal');
+        const availabilityModal = document.getElementById('availability-modal');
+        const staffModal = document.getElementById('staff-modal');
+        
+        // Buttons
+        const bookAppointmentBtn = document.getElementById('book-appointment-btn');
+        const addAvailabilityBtn = document.getElementById('add-availability-btn');
+        const addStaffBtn = document.getElementById('add-staff-btn');
+        
+        // Close buttons
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        const cancelBookingBtn = document.getElementById('cancel-booking');
+        const cancelAvailabilityBtn = document.getElementById('cancel-availability');
+        const cancelStaffBtn = document.getElementById('cancel-staff');
+        
+        // Booking state
+        let bookingState = {
+            service: null,
+            serviceName: null,
+            price: 0,
+            stylist: null,
+            stylistName: null,
+            date: null,
+            time: null,
+            duration: '1 hour'
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            updateDashboardStats();
+        });
+
+        function initializeApp() {
+            // Set minimum date to today
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('appointment-date').min = `${yyyy}-${mm}-${dd}`;
+            
+            // Pre-fill demo credentials
+            document.getElementById('login-email').value = 'client@malkia.com';
+            document.getElementById('login-password').value = 'client123';
+            
+            // Initialize default availability if empty
+            if (availability.length === 0) {
+                initializeDefaultAvailability();
+            }
+        }
+
+        function initializeDefaultAvailability() {
+            const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+            const stylists = Object.values(users).filter(user => user.type === 'stylist');
+            
+            stylists.forEach(stylist => {
+                days.forEach(day => {
+                    availability.push({
+                        id: `${stylist.email}-${day}`,
+                        stylistEmail: stylist.email,
+                        day: day,
+                        startTime: '09:00',
+                        endTime: '17:00',
+                        status: 'available'
+                    });
+                });
+            });
+            
+            localStorage.setItem('malkiaAvailability', JSON.stringify(availability));
+        }
+
+        function setupEventListeners() {
+            // Authentication
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    if (tab.dataset.tab === 'login') {
+                        loginForm.classList.add('active');
+                        signupForm.classList.remove('active');
+                    } else {
+                        loginForm.classList.remove('active');
+                        signupForm.classList.add('active');
+                    }
+                    
+                    loginError.style.display = 'none';
+                });
+            });
+            
+            userTypes.forEach(type => {
+                type.addEventListener('click', () => {
+                    userTypes.forEach(t => t.classList.remove('active'));
+                    type.classList.add('active');
+                    
+                    const userType = type.dataset.type;
+                    if (userType === 'client') {
+                        document.getElementById('login-email').value = 'client@malkia.com';
+                        document.getElementById('login-password').value = 'client123';
+                    } else if (userType === 'stylist') {
+                        document.getElementById('login-email').value = 'stylist@malkia.com';
+                        document.getElementById('login-password').value = 'stylist123';
+                    } else if (userType === 'admin') {
+                        document.getElementById('login-email').value = 'admin@malkia.com';
+                        document.getElementById('login-password').value = 'admin123';
+                    }
+                });
+            });
+            
+            loginFormElement.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const userType = document.querySelector('.user-type.active').dataset.type;
+                
+                if (email && password) {
+                    loginUser(email, password, userType);
+                } else {
+                    showLoginError('Please fill in all fields');
+                }
+            });
+            
+            signupFormElement.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const phone = document.getElementById('signup-phone').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm-password').value;
+                const userType = document.querySelector('.user-type.active').dataset.type;
+                
+                if (name && email && phone && password && confirmPassword) {
+                    if (password === confirmPassword) {
+                        registerUser(name, email, phone, password, userType);
+                    } else {
+                        alert('Passwords do not match');
+                    }
+                } else {
+                    alert('Please fill in all fields');
+                }
+            });
+            
+            navLogout.addEventListener('click', (e) => {
+                e.preventDefault();
+                logoutUser();
+            });
+            
+            // Modal open/close
+            bookAppointmentBtn.addEventListener('click', () => {
+                openBookingModal();
+            });
+            
+            addAvailabilityBtn.addEventListener('click', () => {
+                openAvailabilityModal();
+            });
+            
+            addStaffBtn.addEventListener('click', () => {
+                openStaffModal();
+            });
+            
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    closeAllModals();
+                });
+            });
+            
+            cancelBookingBtn.addEventListener('click', closeAllModals);
+            cancelAvailabilityBtn.addEventListener('click', closeAllModals);
+            cancelStaffBtn.addEventListener('click', closeAllModals);
+            
+            // Availability form
+            document.getElementById('save-availability').addEventListener('click', saveAvailability);
+            
+            // Staff form
+            document.getElementById('staff-form').addEventListener('submit', addStaffMember);
+            
+            // Booking process
+            setupBookingEventListeners();
+        }
+
+        function setupBookingEventListeners() {
+            // Service Selection
+            const serviceOptions = document.querySelectorAll('.service-option');
+            const nextToStylistBtn = document.getElementById('next-to-stylist');
+            
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    
+                    bookingState.service = option.dataset.service;
+                    bookingState.serviceName = option.querySelector('.service-name').textContent;
+                    bookingState.price = parseInt(option.dataset.price);
+                    
+                    nextToStylistBtn.disabled = false;
+                });
+            });
+            
+            nextToStylistBtn.addEventListener('click', () => {
+                if (bookingState.service) {
+                    loadAvailableStylists();
+                    goToStep(2);
+                }
+            });
+            
+            // Stylist Selection
+            const backToServiceBtn = document.getElementById('back-to-service');
+            const nextToDatetimeBtn = document.getElementById('next-to-datetime');
+            
+            backToServiceBtn.addEventListener('click', () => {
+                goToStep(1);
+            });
+            
+            nextToDatetimeBtn.addEventListener('click', () => {
+                if (bookingState.stylist) {
+                    goToStep(3);
+                }
+            });
+            
+            // Date & Time Selection
+            const appointmentDateInput = document.getElementById('appointment-date');
+            const backToStylistBtn = document.getElementById('back-to-stylist');
+            const nextToConfirmBtn = document.getElementById('next-to-confirm');
+            
+            appointmentDateInput.addEventListener('change', () => {
+                bookingState.date = appointmentDateInput.value;
+                generateTimeSlots();
+            });
+            
+            backToStylistBtn.addEventListener('click', () => {
+                goToStep(2);
+            });
+            
+            nextToConfirmBtn.addEventListener('click', () => {
+                if (bookingState.date && bookingState.time) {
+                    updateBookingSummary();
+                    goToStep(4);
+                } else {
+                    alert('Please select a date and time for your appointment');
+                }
+            });
+            
+            // Confirmation
+            const backToDatetimeBtn = document.getElementById('back-to-datetime');
+            const confirmBookingBtn = document.getElementById('confirm-booking');
+            
+            backToDatetimeBtn.addEventListener('click', () => {
+                goToStep(3);
+            });
+            
+            confirmBookingBtn.addEventListener('click', () => {
+                confirmAppointment();
+            });
+        }
+
+        // Authentication Functions
+        function loginUser(email, password, userType) {
+            const user = users[email];
+            
+            if (user && user.password === password && user.type === userType) {
+                currentUser = user;
+                showDashboard(userType);
+                navLogout.style.display = 'block';
+                loginFormElement.reset();
+                loginError.style.display = 'none';
+                updateDashboardStats();
+                showSuccessMessage(`Welcome back, ${user.name}!`);
+            } else {
+                showLoginError('Invalid credentials. Please try again.');
+            }
+        }
+        
+        function showLoginError(message) {
+            loginError.querySelector('span').textContent = message;
+            loginError.style.display = 'flex';
+        }
+        
+        function showSuccessMessage(message) {
+            const successAlert = document.createElement('div');
+            successAlert.className = 'alert alert-success';
+            successAlert.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+            
+            const dashboard = document.querySelector('.dashboard.active');
+            if (dashboard) {
+                dashboard.insertBefore(successAlert, dashboard.firstChild);
+                
+                setTimeout(() => {
+                    successAlert.remove();
+                }, 3000);
+            }
+        }
+        
+        function registerUser(name, email, phone, password, userType) {
+            if (users[email]) {
+                alert('User with this email already exists');
+                return;
+            }
+            
+            users[email] = {
+                email: email,
+                password: password,
+                name: name,
+                type: userType,
+                phone: phone,
+                specialty: userType === 'stylist' ? 'all' : null
+            };
+            
+            localStorage.setItem('malkiaUsers', JSON.stringify(users));
+            
+            currentUser = users[email];
+            showDashboard(userType);
+            navLogout.style.display = 'block';
+            signupFormElement.reset();
+            
+            alert('Registration successful! You are now logged in.');
+            updateDashboardStats();
+        }
+        
+        function logoutUser() {
+            currentUser = null;
+            showDashboard('home');
+            navLogout.style.display = 'none';
+            
+            authTabs.forEach(t => t.classList.remove('active'));
+            document.querySelector('.auth-tab[data-tab="login"]').classList.add('active');
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+            
+            loginError.style.display = 'none';
+        }
+        
+        function showDashboard(dashboardType) {
+            homeDashboard.classList.remove('active');
+            clientDashboard.classList.remove('active');
+            stylistDashboard.classList.remove('active');
+            adminDashboard.classList.remove('active');
+            
+            if (dashboardType === 'client') {
+                clientDashboard.classList.add('active');
+                loadClientAppointments();
+            } else if (dashboardType === 'stylist') {
+                stylistDashboard.classList.add('active');
+                loadStylistAppointments();
+                loadStylistAvailability();
+            } else if (dashboardType === 'admin') {
+                adminDashboard.classList.add('active');
+                loadAdminBookings();
+                loadStaffMembers();
+            } else {
+                homeDashboard.classList.add('active');
+            }
+        }
+
+        // Modal Functions
+        function openBookingModal() {
+            bookingModal.classList.add('active');
+            resetBookingState();
+            goToStep(1);
+        }
+        
+        function openAvailabilityModal() {
+            availabilityModal.classList.add('active');
+        }
+        
+        function openStaffModal() {
+            staffModal.classList.add('active');
+        }
+        
+        function closeAllModals() {
+            bookingModal.classList.remove('active');
+            availabilityModal.classList.remove('active');
+            staffModal.classList.remove('active');
+        }
+        
+        function goToStep(stepNumber) {
+            // Update steps
+            document.querySelectorAll('.step').forEach(step => {
+                if (parseInt(step.dataset.step) === stepNumber) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+            
+            // Update step content
+            document.querySelectorAll('.step-content').forEach(content => {
+                if (parseInt(content.dataset.step) === stepNumber) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+        
+        function resetBookingState() {
+            bookingState = {
+                service: null,
+                serviceName: null,
+                price: 0,
+                stylist: null,
+                stylistName: null,
+                date: null,
+                time: null,
+                duration: '1 hour'
+            };
+            
+            // Reset UI selections
+            document.querySelectorAll('.service-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.stylist-option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('appointment-date').value = '';
+            document.getElementById('time-slots-container').innerHTML = '';
+            
+            // Disable next buttons initially
+            document.getElementById('next-to-stylist').disabled = true;
+            document.getElementById('next-to-datetime').disabled = true;
+            document.getElementById('next-to-confirm').disabled = true;
+        }
+        
+        function loadAvailableStylists() {
+            const availableStylists = document.getElementById('available-stylists');
+            availableStylists.innerHTML = '';
+            
+            const stylists = Object.values(users).filter(user => user.type === 'stylist');
+            
+            stylists.forEach(stylist => {
+                const stylistOption = document.createElement('div');
+                stylistOption.className = 'stylist-option';
+                stylistOption.dataset.stylist = stylist.email;
+                
+                const specialtyText = getSpecialtyText(stylist.specialty);
+                
+                stylistOption.innerHTML = `
+                    <div class="stylist-avatar">${stylist.name.split(' ').map(n => n[0]).join('')}</div>
+                    <div class="stylist-name">${stylist.name}</div>
+                    <div class="stylist-specialty">${specialtyText}</div>
+                `;
+                
+                stylistOption.addEventListener('click', () => {
+                    document.querySelectorAll('.stylist-option').forEach(opt => opt.classList.remove('selected'));
+                    stylistOption.classList.add('selected');
+                    
+                    bookingState.stylist = stylist.email;
+                    bookingState.stylistName = stylist.name;
+                    
+                    document.getElementById('next-to-datetime').disabled = false;
+                });
+                
+                availableStylists.appendChild(stylistOption);
+            });
+            
+            // Add "Any Available" option
+            const anyOption = document.createElement('div');
+            anyOption.className = 'stylist-option';
+            anyOption.dataset.stylist = 'any';
+            
+            anyOption.innerHTML = `
+                <div class="stylist-avatar">A</div>
+                <div class="stylist-name">Any Available</div>
+                <div class="stylist-specialty">No Preference</div>
+            `;
+            
+            anyOption.addEventListener('click', () => {
+                document.querySelectorAll('.stylist-option').forEach(opt => opt.classList.remove('selected'));
+                anyOption.classList.add('selected');
+                
+                bookingState.stylist = 'any';
+                bookingState.stylistName = 'Any Available Stylist';
+                
+                document.getElementById('next-to-datetime').disabled = false;
+            });
+            
+            availableStylists.appendChild(anyOption);
+        }
+        
+        function getSpecialtyText(specialty) {
+            switch(specialty) {
+                case 'hair': return 'Hair Specialist';
+                case 'nails': return 'Nail Artist';
+                case 'makeup': return 'Makeup Artist';
+                default: return 'All Services';
+            }
+        }
+        
+        function generateTimeSlots() {
+            const timeSlotsContainer = document.getElementById('time-slots-container');
+            timeSlotsContainer.innerHTML = '';
+            
+            if (!bookingState.date) {
+                return;
+            }
+            
+            // Get day of week from selected date
+            const dateObj = new Date(bookingState.date);
+            const dayOfWeek = dateObj.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+            
+            // Generate time slots from 9 AM to 5 PM
+            const timeSlots = [];
+            for (let hour = 9; hour <= 17; hour++) {
+                // Skip lunch time (12 PM to 1 PM)
+                if (hour === 12) continue;
+                
+                const timeString = `${hour}:00 ${hour < 12 ? 'AM' : 'PM'}`;
+                timeSlots.push(timeString);
+            }
+            
+            // Check for existing appointments to mark unavailable slots
+            const existingAppointments = appointments.filter(apt => 
+                apt.date === bookingState.date && 
+                apt.status !== 'cancelled'
+            );
+            
+            const bookedTimes = existingAppointments.map(apt => apt.time);
+            
+            timeSlots.forEach(time => {
+                const timeSlot = document.createElement('div');
+                timeSlot.classList.add('time-slot');
+                timeSlot.textContent = time;
+                
+                // Check if time is already booked
+                if (bookedTimes.includes(time)) {
+                    timeSlot.classList.add('unavailable');
+                } else {
+                    timeSlot.addEventListener('click', () => {
+                        document.querySelectorAll('.time-slot').forEach(ts => {
+                            ts.classList.remove('selected');
+                        });
+                        timeSlot.classList.add('selected');
+                        bookingState.time = time;
+                        document.getElementById('next-to-confirm').disabled = false;
+                    });
+                }
+                
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+        }
+        
+        function updateBookingSummary() {
+            document.getElementById('summary-service').textContent = bookingState.serviceName;
+            document.getElementById('summary-stylist').textContent = bookingState.stylistName;
+            
+            // Format date
+            const dateObj = new Date(bookingState.date);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('summary-date').textContent = dateObj.toLocaleDateString('en-US', options);
+            
+            document.getElementById('summary-time').textContent = bookingState.time;
+            document.getElementById('summary-duration').textContent = bookingState.duration;
+            document.getElementById('summary-total').textContent = `$${bookingState.price}`;
+        }
+        
+        function confirmAppointment() {
+            if (!currentUser) {
+                alert('Please log in to book an appointment');
+                return;
+            }
+            
+            const appointment = {
+                id: Date.now().toString(),
+                clientEmail: currentUser.email,
+                clientName: currentUser.name,
+                service: bookingState.service,
+                serviceName: bookingState.serviceName,
+                stylist: bookingState.stylist,
+                stylistName: bookingState.stylistName,
+                date: bookingState.date,
+                time: bookingState.time,
+                price: bookingState.price,
+                status: 'confirmed',
+                specialNotes: document.getElementById('special-notes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            appointments.push(appointment);
+            localStorage.setItem('malkiaAppointments', JSON.stringify(appointments));
+            
+            alert(`Appointment confirmed!\n\nService: ${bookingState.serviceName}\nStylist: ${bookingState.stylistName}\nDate: ${document.getElementById('summary-date').textContent}\nTime: ${bookingState.time}\nTotal: $${bookingState.price}`);
+            
+            closeAllModals();
+            updateDashboardStats();
+            loadClientAppointments();
+        }
+
+        // Availability Functions
+        function saveAvailability() {
+            const day = document.getElementById('availability-day').value;
+            const startTime = document.getElementById('availability-start').value;
+            const endTime = document.getElementById('availability-end').value;
+            const status = document.getElementById('availability-status').value;
+            
+            const availabilityId = `${currentUser.email}-${day}`;
+            const existingIndex = availability.findIndex(av => av.id === availabilityId);
+            
+            if (existingIndex !== -1) {
+                availability[existingIndex] = {
+                    id: availabilityId,
+                    stylistEmail: currentUser.email,
+                    day: day,
+                    startTime: startTime,
+                    endTime: endTime,
+                    status: status
+                };
+            } else {
+                availability.push({
+                    id: availabilityId,
+                    stylistEmail: currentUser.email,
+                    day: day,
+                    startTime: startTime,
+                    endTime: endTime,
+                    status: status
+                });
+            }
+            
+            localStorage.setItem('malkiaAvailability', JSON.stringify(availability));
+            
+            alert('Availability saved successfully!');
+            closeAllModals();
+            loadStylistAvailability();
+        }
+        
+        function loadStylistAvailability() {
+            if (!currentUser || currentUser.type !== 'stylist') return;
+            
+            const stylistAvailability = availability.filter(av => 
+                av.stylistEmail === currentUser.email
+            );
+            
+            const tbody = document.getElementById('stylist-availability-body');
+            tbody.innerHTML = '';
+            
+            const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+            
+            days.forEach(day => {
+                const dayAvailability = stylistAvailability.find(av => av.day === day) || {
+                    day: day,
+                    startTime: 'Not set',
+                    endTime: 'Not set',
+                    status: 'unavailable'
+                };
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${capitalizeFirstLetter(day)}</td>
+                    <td>${dayAvailability.startTime}</td>
+                    <td>${dayAvailability.endTime}</td>
+                    <td><span class="status ${dayAvailability.status}">${capitalizeFirstLetter(dayAvailability.status)}</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 5px 10px;" onclick="editAvailability('${day}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function editAvailability(day) {
+            const dayAvailability = availability.find(av => 
+                av.stylistEmail === currentUser.email && av.day === day
+            );
+            
+            if (dayAvailability) {
+                document.getElementById('availability-day').value = dayAvailability.day;
+                document.getElementById('availability-start').value = dayAvailability.startTime;
+                document.getElementById('availability-end').value = dayAvailability.endTime;
+                document.getElementById('availability-status').value = dayAvailability.status;
+            } else {
+                document.getElementById('availability-day').value = day;
+                document.getElementById('availability-start').value = '09:00';
+                document.getElementById('availability-end').value = '17:00';
+                document.getElementById('availability-status').value = 'available';
+            }
+            
+            openAvailabilityModal();
+        }
+
+        // Staff Management Functions
+        function addStaffMember(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('staff-name').value;
+            const email = document.getElementById('staff-email').value;
+            const phone = document.getElementById('staff-phone').value;
+            const role = document.getElementById('staff-role').value;
+            const specialty = document.getElementById('staff-specialty').value;
+            const password = document.getElementById('staff-password').value;
+            
+            if (users[email]) {
+                alert('Staff member with this email already exists');
+                return;
+            }
+            
+            users[email] = {
+                email: email,
+                password: password,
+                name: name,
+                type: role,
+                phone: phone,
+                specialty: role === 'stylist' ? specialty : null
+            };
+            
+            localStorage.setItem('malkiaUsers', JSON.stringify(users));
+            
+            // Initialize availability for new stylists
+            if (role === 'stylist') {
+                const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+                days.forEach(day => {
+                    availability.push({
+                        id: `${email}-${day}`,
+                        stylistEmail: email,
+                        day: day,
+                        startTime: '09:00',
+                        endTime: '17:00',
+                        status: 'available'
+                    });
+                });
+                localStorage.setItem('malkiaAvailability', JSON.stringify(availability));
+            }
+            
+            alert('Staff member added successfully!');
+            document.getElementById('staff-form').reset();
+            closeAllModals();
+            loadStaffMembers();
+            updateDashboardStats();
+        }
+        
+        function loadStaffMembers() {
+            if (!currentUser || currentUser.type !== 'admin') return;
+            
+            const staffMembers = Object.values(users).filter(user => 
+                user.type !== 'client'
+            );
+            
+            const tbody = document.getElementById('staff-members-body');
+            tbody.innerHTML = '';
+            
+            staffMembers.forEach(staff => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${staff.name}</td>
+                    <td>${staff.email}</td>
+                    <td>${capitalizeFirstLetter(staff.type)}</td>
+                    <td>${staff.phone}</td>
+                    <td><span class="status available">Active</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 5px 10px;" onclick="editStaff('${staff.email}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; margin-left: 5px;" onclick="removeStaff('${staff.email}')">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function editStaff(email) {
+            alert(`Edit functionality for ${email} would open here`);
+            // In a real implementation, this would open a form to edit staff details
+        }
+        
+        function removeStaff(email) {
+            if (email === currentUser.email) {
+                alert('You cannot remove your own account');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to remove ${users[email].name}?`)) {
+                delete users[email];
+                localStorage.setItem('malkiaUsers', JSON.stringify(users));
+                
+                // Remove availability for stylists
+                availability = availability.filter(av => av.stylistEmail !== email);
+                localStorage.setItem('malkiaAvailability', JSON.stringify(availability));
+                
+                alert('Staff member removed successfully');
+                loadStaffMembers();
+                updateDashboardStats();
+            }
+        }
+
+        // Dashboard Functions
+        function updateDashboardStats() {
+            if (!currentUser) return;
+            
+            const userAppointments = appointments.filter(apt => 
+                apt.clientEmail === currentUser.email
+            );
+            
+            const today = new Date().toISOString().split('T')[0];
+            
+            if (currentUser.type === 'client') {
+                // Client stats
+                document.getElementById('upcoming-count').textContent = 
+                    userAppointments.filter(apt => apt.status === 'confirmed').length;
+                document.getElementById('pending-count').textContent = 
+                    userAppointments.filter(apt => apt.status === 'pending').length;
+                document.getElementById('total-count').textContent = userAppointments.length;
+                document.getElementById('completed-count').textContent = 
+                    userAppointments.filter(apt => apt.status === 'completed').length;
+                document.getElementById('unread-count').textContent = '2';
+                document.getElementById('total-notifications').textContent = '15';
+            } else if (currentUser.type === 'stylist') {
+                // Stylist stats
+                const stylistAppointments = appointments.filter(apt => 
+                    apt.stylist === currentUser.email || apt.stylist === 'any'
+                );
+                const todayAppointments = stylistAppointments.filter(apt => apt.date === today);
+                
+                document.getElementById('today-scheduled').textContent = 
+                    todayAppointments.filter(apt => apt.status === 'confirmed').length;
+                document.getElementById('today-completed').textContent = 
+                    todayAppointments.filter(apt => apt.status === 'completed').length;
+                document.getElementById('week-appointments').textContent = stylistAppointments.length;
+                document.getElementById('week-earnings').textContent = 
+                    '$' + stylistAppointments.reduce((sum, apt) => sum + apt.price, 0);
+                document.getElementById('rating-average').textContent = '4.8';
+                document.getElementById('rating-count').textContent = '24';
+            } else if (currentUser.type === 'admin') {
+                // Admin stats
+                const todayAppointments = appointments.filter(apt => apt.date === today);
+                const staffMembers = Object.values(users).filter(user => user.type !== 'client');
+                const stylists = staffMembers.filter(staff => staff.type === 'stylist');
+                const assistants = staffMembers.filter(staff => staff.type === 'assistant');
+                
+                document.getElementById('today-appointments').textContent = todayAppointments.length;
+                document.getElementById('today-revenue').textContent = 
+                    '$' + todayAppointments.reduce((sum, apt) => sum + apt.price, 0);
+                document.getElementById('stylist-count').textContent = stylists.length;
+                document.getElementById('assistant-count').textContent = assistants.length;
+                document.getElementById('system-uptime').textContent = '100%';
+                document.getElementById('reminders-sent').textContent = '12';
+            }
+        }
+        
+        function loadClientAppointments() {
+            if (!currentUser || currentUser.type !== 'client') return;
+            
+            const clientAppointments = appointments.filter(apt => 
+                apt.clientEmail === currentUser.email
+            ).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            const tbody = document.getElementById('client-appointments-body');
+            tbody.innerHTML = '';
+            
+            clientAppointments.forEach(apt => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatAppointmentDate(apt.date)} - ${apt.time}</td>
+                    <td>${apt.serviceName}</td>
+                    <td>${apt.stylistName}</td>
+                    <td><span class="status ${apt.status}">${apt.status.charAt(0).toUpperCase() + apt.status.slice(1)}</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 5px 10px;" onclick="rescheduleAppointment('${apt.id}')">
+                            <i class="fas fa-edit"></i> Reschedule
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; margin-left: 5px;" onclick="cancelAppointment('${apt.id}')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function loadStylistAppointments() {
+            if (!currentUser || currentUser.type !== 'stylist') return;
+            
+            const stylistAppointments = appointments.filter(apt => 
+                (apt.stylist === currentUser.email || apt.stylist === 'any') && 
+                apt.status !== 'cancelled'
+            ).sort((a, b) => {
+                // Sort by date and time
+                const dateA = new Date(a.date + ' ' + a.time);
+                const dateB = new Date(b.date + ' ' + b.time);
+                return dateA - dateB;
+            });
+            
+            const tbody = document.getElementById('stylist-appointments-body');
+            tbody.innerHTML = '';
+            
+            stylistAppointments.forEach(apt => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatAppointmentDate(apt.date)} - ${apt.time}</td>
+                    <td>${apt.clientName}</td>
+                    <td>${apt.serviceName}</td>
+                    <td>1 hour</td>
+                    <td><span class="status ${apt.status}">${apt.status.charAt(0).toUpperCase() + apt.status.slice(1)}</span></td>
+                    <td>
+                        <button class="btn btn-success" style="padding: 5px 10px;" onclick="startAppointment('${apt.id}')">
+                            <i class="fas fa-check"></i> Start
+                        </button>
+                        <button class="btn btn-secondary" style="padding: 5px 10px; margin-left: 5px;" onclick="viewAppointmentDetails('${apt.id}')">
+                            <i class="fas fa-edit"></i> Details
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function loadAdminBookings() {
+            if (!currentUser || currentUser.type !== 'admin') return;
+            
+            const allAppointments = appointments.sort((a, b) => 
+                new Date(b.createdAt) - new Date(a.createdAt)
+            ).slice(0, 10); // Show only recent 10 bookings
+            
+            const tbody = document.getElementById('admin-bookings-body');
+            tbody.innerHTML = '';
+            
+            allAppointments.forEach(apt => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatAppointmentDate(apt.date)} - ${apt.time}</td>
+                    <td>${apt.clientName}</td>
+                    <td>${apt.serviceName}</td>
+                    <td>${apt.stylistName}</td>
+                    <td><span class="status ${apt.status}">${apt.status.charAt(0).toUpperCase() + apt.status.slice(1)}</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 5px 10px;" onclick="editAppointment('${apt.id}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-success" style="padding: 5px 10px; margin-left: 5px;" onclick="confirmAppointmentAdmin('${apt.id}')">
+                            <i class="fas fa-check"></i> Confirm
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Utility Functions
+        function formatAppointmentDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric' 
+            });
+        }
+        
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+        
+        // Appointment Management Functions
+        function rescheduleAppointment(appointmentId) {
+            const appointment = appointments.find(apt => apt.id === appointmentId);
+            if (appointment) {
+                openBookingModal();
+                alert('Reschedule functionality would open the booking form with existing details');
+            }
+        }
+        
+        function cancelAppointment(appointmentId) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                const appointmentIndex = appointments.findIndex(apt => apt.id === appointmentId);
+                if (appointmentIndex !== -1) {
+                    appointments[appointmentIndex].status = 'cancelled';
+                    localStorage.setItem('malkiaAppointments', JSON.stringify(appointments));
+                    updateDashboardStats();
+                    loadClientAppointments();
+                    alert('Appointment cancelled successfully');
+                }
+            }
+        }
+        
+        function startAppointment(appointmentId) {
+            const appointment = appointments.find(apt => apt.id === appointmentId);
+            if (appointment) {
+                appointment.status = 'completed';
+                localStorage.setItem('malkiaAppointments', JSON.stringify(appointments));
+                updateDashboardStats();
+                loadStylistAppointments();
+                alert(`Marked appointment with ${appointment.clientName} as completed`);
+            }
+        }
+        
+        function viewAppointmentDetails(appointmentId) {
+            const appointment = appointments.find(apt => apt.id === appointmentId);
+            if (appointment) {
+                alert(`Appointment Details:\n\nClient: ${appointment.clientName}\nService: ${appointment.serviceName}\nDate: ${appointment.date}\nTime: ${appointment.time}\nStatus: ${appointment.status}\nSpecial Notes: ${appointment.specialNotes || 'None'}`);
+            }
+        }
+        
+        function editAppointment(appointmentId) {
+            const appointment = appointments.find(apt => apt.id === appointmentId);
+            if (appointment) {
+                alert('Edit functionality would open a form to modify appointment details');
+            }
+        }
+        
+        function confirmAppointmentAdmin(appointmentId) {
+            const appointmentIndex = appointments.findIndex(apt => apt.id === appointmentId);
+            if (appointmentIndex !== -1 && appointments[appointmentIndex].status === 'pending') {
+                appointments[appointmentIndex].status = 'confirmed';
+                localStorage.setItem('malkiaAppointments', JSON.stringify(appointments));
+                updateDashboardStats();
+                loadAdminBookings();
+                alert('Appointment confirmed successfully');
+            } else {
+                alert('Appointment is already confirmed or does not exist');
+            }
+        }
+    </script>
+</body>
+</html>
